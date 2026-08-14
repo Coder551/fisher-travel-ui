@@ -1,0 +1,23 @@
+<form (ngSubmit)="submit()" class="search-card">
+  <div class="field location-field">
+    <label for="from"><span>FROM</span><button type="button" (click)="useCurrentLocation()"><i class="pi pi-crosshairs"></i> Use my location</button></label>
+    <div class="input-shell"><i class="pi pi-map-marker origin-icon"></i><input id="from" name="origin" [(ngModel)]="search.origin" autocomplete="street-address" /><small>Starting point</small></div>
+  </div>
+  <div class="connector" aria-hidden="true"><i class="pi pi-arrow-right"></i></div>
+  <div class="field location-field">
+    <label for="to"><span>TO</span><em>Optional</em></label>
+    <div class="input-shell"><i class="pi pi-flag-fill destination-icon"></i><input id="to" name="destination" [(ngModel)]="search.destination" placeholder="City or surprise me" /><small>We’ll find your best match</small></div>
+  </div>
+  <div class="field compact-field">
+    <label for="hours">MAX DRIVE</label>
+    <p-select inputId="hours" name="hours" [options]="hourOptions" [(ngModel)]="search.hours" optionLabel="label" optionValue="value" appendTo="body" />
+  </div>
+  <div class="field compact-field travelers-field">
+    <label>TRAVELERS</label>
+    <div class="travelers"><div><span>Adults</span><p-inputNumber name="adults" [(ngModel)]="search.adults" [min]="1" [max]="12" [showButtons]="true" buttonLayout="horizontal" /></div><div><span>Kids</span><p-inputNumber name="children" [ngModel]="search.children" (ngModelChange)="updateChildren($event)" [min]="0" [max]="8" [showButtons]="true" buttonLayout="horizontal" /></div></div>
+    @if (search.children > 0) {
+      <div class="ages"><span>Ages</span>@for (age of search.ages; track $index) { <input [name]="'age-' + $index" type="number" min="0" max="17" [(ngModel)]="search.ages[$index]" [attr.aria-label]="'Child ' + ($index + 1) + ' age'" /> }</div>
+    }
+  </div>
+  <button pButton type="submit" class="find-button"><span>Find my trip</span><i class="pi pi-arrow-up-right"></i></button>
+</form>

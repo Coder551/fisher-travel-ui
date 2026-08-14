@@ -1,0 +1,19 @@
+<header class="site-header">
+  <a class="brand" routerLink="/" aria-label="Travel Fisher home">
+    <span class="brand-mark" aria-hidden="true"><i class="pi pi-compass"></i></span>
+    <span>Travel <strong>Fisher</strong></span>
+  </a>
+  <nav aria-label="Primary navigation">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Plan a trip</a>
+    <a routerLink="/privacy" routerLinkActive="active">Travel resources</a>
+    @if (auth.isAdmin()) {
+      <a class="admin-link" routerLink="/admin" routerLinkActive="active"><i class="pi pi-shield"></i> IT admin</a>
+    }
+  </nav>
+  <div class="header-actions">
+    <button pButton type="button" class="theme-button" [attr.aria-label]="theme.isDark() ? 'Use light mode' : 'Use dark mode'" (click)="theme.toggle()">
+      <i [class]="theme.isDark() ? 'pi pi-sun' : 'pi pi-moon'"></i>
+    </button>
+    <button class="profile" type="button" aria-label="Open profile menu"><span>EF</span><i class="pi pi-angle-down"></i></button>
+  </div>
+</header>

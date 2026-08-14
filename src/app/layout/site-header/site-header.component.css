@@ -1,0 +1,18 @@
+:host { display: block; position: relative; z-index: 30; }
+.site-header { height: 78px; padding: 0 clamp(20px, 4vw, 64px); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(18px); }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-family: var(--font-display); font-size: 23px; text-decoration: none; letter-spacing: -.5px; }
+.brand strong { color: var(--brand); font-weight: 700; }
+.brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50%; color: #f8f5eb; background: var(--brand); box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--brand-light) 45%, transparent); }
+.brand-mark i { font-size: 17px; transform: rotate(-20deg); }
+nav { display: flex; gap: 30px; align-self: stretch; }
+nav a { position: relative; display: flex; align-items: center; gap: 7px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 650; }
+nav a::after { content: ''; position: absolute; height: 2px; left: 0; right: 0; bottom: 0; background: var(--brand); transform: scaleX(0); transition: transform .2s ease; }
+nav a:hover, nav a.active { color: var(--ink); }
+nav a.active::after { transform: scaleX(1); }
+.admin-link i { font-size: 13px; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.theme-button { width: 40px; height: 40px; border: 1px solid var(--border) !important; border-radius: 50% !important; color: var(--ink) !important; background: var(--surface-raised) !important; }
+.profile { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.profile span { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--clay); font-size: 12px; font-weight: 800; }
+@media (max-width: 760px) { .site-header { height: 68px; } nav a:not(.admin-link) { display: none; } nav { margin-left: auto; margin-right: 8px; } .brand { font-size: 20px; } .profile i { display: none; } }
+@media (max-width: 480px) { .admin-link { font-size: 0; } .admin-link i { font-size: 16px; } .header-actions { gap: 5px; } }

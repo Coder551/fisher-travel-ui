@@ -1,0 +1,37 @@
+<section class="hero">
+  <div class="hero-copy">
+    <span class="kicker"><i class="pi pi-sparkles"></i> ROAD TRIPS, REIMAGINED</span>
+    <h1>Where could the road<br><em>take you?</em></h1>
+    <p>Tell us how far you want to go. We’ll match you with remarkable cities, thoughtful stops, and a route worth remembering.</p>
+  </div>
+  <div class="hero-stamp" aria-hidden="true"><span>CURATED</span><i class="pi pi-compass"></i><span>FOR YOU</span></div>
+  <app-trip-search [search]="search()" (plan)="planTrip($event)" />
+</section>
+
+<section class="planner-content">
+  <div class="section-heading">
+    <div><span class="kicker">YOUR BEST MATCH</span><h2>{{ selected().city }} is calling</h2><p>Based on a {{ search().hours }}-hour drive and {{ search().adults + search().children }} travelers.</p></div>
+    <div class="trip-badge"><i class="pi pi-verified"></i><span><b>{{ selected().score }}% trip match</b>Great pace · Great value</span></div>
+  </div>
+  <div class="map-layout">
+    <app-route-map [destination]="selected()" />
+    <aside class="route-panel">
+      <span class="panel-kicker">ON THE WAY</span><h2>A route with<br>reasons to stop.</h2>
+      <div class="route-summary"><span><b>{{ selected().distance }}</b> miles</span><span><b>{{ selected().driveTime }}</b> drive time</span></div>
+      <ol>
+        @for (stop of selected().routeStops; track stop.name; let last = $last) {
+          <li [class.last]="last"><span class="stop-icon"><i [class]="stop.category === 'food' ? 'pi pi-shop' : stop.category === 'rest' ? 'pi pi-car' : 'pi pi-camera'"></i></span><div><strong>{{ stop.name }}</strong><small>{{ stop.detail }}</small></div></li>
+        }
+      </ol>
+      <div class="cost-card"><div><i class="pi pi-wallet"></i><span>Estimated trip costs<small>Round trip · excludes meals</small></span></div><strong>{{ selected().fuelEstimate * 2 + selected().hotelEstimate | currency:'USD':'symbol':'1.0-0' }}</strong><div class="cost-breakdown"><span>Fuel <b>{{ selected().fuelEstimate * 2 | currency:'USD':'symbol':'1.0-0' }}</b></span><span>1 night hotel <b>{{ selected().hotelEstimate | currency:'USD':'symbol':'1.0-0' }}</b></span></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="recommendations">
+  <div class="section-heading compact"><div><span class="kicker">TOP PICKS FOR YOU</span><h2>Three trips worth taking</h2></div><p>Balanced for drive time, cost, local character, and the kind of memories that linger.</p></div>
+  <div class="cards">@for (recommendation of results(); track recommendation.id) { <app-recommendation-card [recommendation]="recommendation" [selected]="selected().id === recommendation.id" (choose)="choose($event)" /> }</div>
+  @if (results().length < 3) { <p class="more-hint"><i class="pi pi-info-circle"></i> Increase your maximum drive time to see more destinations.</p> }
+</section>
+
+<section class="promise"><span>THE TRAVEL FISHER PROMISE</span><h2>Less planning.<br><em>More going.</em></h2><p>Every recommendation considers the full journey—not just the pin at the end of the map.</p><div><span><i class="pi pi-check"></i> No booking fees</span><span><i class="pi pi-check"></i> Honest estimates</span><span><i class="pi pi-check"></i> Human-centered routes</span></div></section>

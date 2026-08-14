@@ -1,0 +1,12 @@
+<section class="map" aria-label="Route map to {{ destination.city }}">
+  <div class="map-grid"></div><div class="river"></div><div class="route-line route-one"></div><div class="route-line route-two"></div><div class="route-line route-three"></div>
+  @for (pin of pins(); track pin.label) {
+    <div class="pin" [class]="'pin ' + pin.type" [style.left.%]="pin.x" [style.top.%]="pin.y">
+      <span><i [class]="pin.type === 'stop' ? 'pi pi-sparkles' : pin.type === 'origin' ? 'pi pi-circle-fill' : 'pi pi-flag-fill'"></i></span>
+      @if (pin.type !== 'stop') { <strong>{{ pin.label }}</strong> }
+    </div>
+  }
+  <div class="map-controls"><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button></div>
+  <div class="map-legend"><span><i class="route-key"></i> Recommended route</span><span><i class="stop-key"></i> Worth a stop</span></div>
+  <a class="attribution" [href]="attributionUrl" target="_blank" rel="noreferrer">© {{ providerName }}</a>
+</section>

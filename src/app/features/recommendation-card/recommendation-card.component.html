@@ -1,0 +1,13 @@
+<article [class.selected]="selected" (click)="choose.emit(recommendation)" (keydown.enter)="choose.emit(recommendation)" tabindex="0">
+  <div class="destination-art" [style.background]="recommendation.imageUrl">
+    <span class="rank">#{{ recommendation.rank }} match</span><span class="score">{{ recommendation.score }}<small>%</small></span>
+    <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="card-body">
+    <span class="eyebrow">{{ recommendation.eyebrow }}</span>
+    <h3>{{ recommendation.city }}<small>{{ recommendation.state }}</small></h3>
+    <div class="metrics"><span><i class="pi pi-car"></i><b>{{ recommendation.driveTime }}</b>{{ recommendation.distance }} miles</span><span><i class="pi pi-wallet"></i><b>{{ recommendation.fuelEstimate | currency:'USD':'symbol':'1.0-0' }}</b>est. fuel</span><span><i class="pi pi-building"></i><b>{{ recommendation.hotelEstimate | currency:'USD':'symbol':'1.0-0' }}</b>hotel / night</span></div>
+    <div class="highlights">@for (highlight of recommendation.highlights; track highlight) { <span>{{ highlight }}</span> }</div>
+    <button type="button">View this route <i class="pi pi-arrow-right"></i></button>
+  </div>
+</article>

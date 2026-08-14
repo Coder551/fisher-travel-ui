@@ -1,0 +1,10 @@
+@if (!consent.choice()) {
+  <aside class="cookie-banner" role="dialog" aria-label="Cookie preferences" aria-live="polite">
+    <div class="cookie-icon"><i class="pi pi-shield"></i></div>
+    <div><h2>Your journey, your privacy</h2><p>We use essential cookies to keep Travel Fisher working and optional analytics to make trip recommendations better.</p></div>
+    <div class="cookie-actions">
+      <button pButton type="button" class="essential" (click)="consent.essentialOnly()">Essential only</button>
+      <button pButton type="button" (click)="consent.acceptAll()">Accept all</button>
+    </div>
+  </aside>
+}
